@@ -43,7 +43,7 @@ if [[ -z "${ENVIRONMENT:-}" ]]; then
   esac
 fi
 if [[ ! -d "envs/$ENVIRONMENT" ]]; then
-  echo "環境 $ENVIRONMENT がありません(envs/ の下にあるもの: $(ls envs | tr '\n' ' '))" >&2
+  echo "環境 $ENVIRONMENT がありません(envs/ の下にあるもの: $(cd envs && echo */))" >&2
   exit 1
 fi
 AUTO_MERGE="${AUTO_MERGE:-$([[ "$ENVIRONMENT" == dev ]] && echo true || echo false)}"
@@ -79,8 +79,13 @@ git_remote() {
 branch="promote/$ENVIRONMENT/$COMPONENT"
 title="deploy($ENVIRONMENT): $COMPONENT を $VERSION にする"
 
-# 最新の main から始める(前に出した PR のブランチがあっても、作り直す)
+# 最新の main から始める(前に出した PR のブランチがあっても、作り直す)。
+# 終わったら元のブランチに戻る(手元で実行したとき)
 if [[ "$DRY_RUN" != true ]]; then
+  original="$(git branch --show-current)"
+  if [[ -n "$original" ]]; then
+    trap 'git switch --quiet "$original"' EXIT
+  fi
   git_remote fetch --quiet origin '+refs/heads/main:refs/remotes/origin/main'
   git switch --quiet --force-create "$branch" origin/main
 fi
