@@ -1,0 +1,19 @@
+# dev 環境の values。chart の values.yaml を上書きする。
+# イメージの取得元(image.registry)は、プラットフォームの設定で決まるので、ここには書かない。
+# (make promote が yq で書き換えると空行が消えることがあるので、項目の間に空行を入れていない)
+
+# ブラウザで開く URL は http://dev.localhost:8080/(*.localhost は、ブラウザと curl が 127.0.0.1 として扱う)
+gateway:
+  hostnames:
+    - dev.localhost
+# 各サービスのイメージのタグ。この環境に出ているものを、4 つともここに書く(chart の既定値は使わない)。
+# 更新: `main` の CI が PR を出し、そのままマージする(make promote)
+services:
+  application:
+    tag: sha-1c04340
+  status:
+    tag: sha-0aca396
+  notification:
+    tag: sha-a07d79b
+  portal:
+    tag: sha-db34c4c
