@@ -1,0 +1,4 @@
+# staging 環境に入れる chart(loan-screening-application)のバージョン。
+# Argo CD の ApplicationSet(training-pfe-platform-gitops)が読む。chart の取得元はプラットフォームの設定で決まる。
+# 更新: `release/*` の CI が PR を出す。レビューしてマージする(make promote)
+chartVersion: 0.0.0-sha-0041aea
