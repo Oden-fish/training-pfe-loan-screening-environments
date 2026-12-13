@@ -16,4 +16,4 @@ services:
   notification:
     tag: sha-a07d79b
   portal:
-    tag: sha-db34c4c
+    tag: 1.0.0
