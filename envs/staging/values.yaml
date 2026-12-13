@@ -13,7 +13,6 @@ services:
     tag: sha-1c04340
   status:
     tag: sha-0aca396
-    replicas: 2
   notification:
     tag: sha-a07d79b
   portal:
