@@ -1,0 +1,31 @@
+# この環境のデータサービス。プラットフォームの API(training-pfe-platform-apis)で作る。
+# sync-wave: Argo CD は、これらの準備ができてからアプリ(chart)を入れる
+apiVersion: platform.example.com/v1alpha1
+kind: Database
+metadata:
+  name: loan-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  size: small
+  databaseName: loan
+---
+apiVersion: platform.example.com/v1alpha1
+kind: KeyValueStore
+metadata:
+  name: loan-cache
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  size: small
+---
+apiVersion: platform.example.com/v1alpha1
+kind: MessageBroker
+metadata:
+  name: loan-broker
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  size: small
+  topics:
+    - name: loan-application-events

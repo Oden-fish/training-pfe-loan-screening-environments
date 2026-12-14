@@ -17,3 +17,14 @@ services:
     tag: sha-a07d79b
   portal:
     tag: sha-a673c55
+
+# データサービスは chart で作らず、infrastructure.yaml の XR が作ったものに接続する(値は XR の status.connection)
+postgresql:
+  enabled: false
+  existingSecret: loan-db-app
+kafka:
+  enabled: false
+  bootstrapServers: loan-broker-kafka-bootstrap:9092
+valkey:
+  enabled: false
+  url: redis://loan-cache:6379
