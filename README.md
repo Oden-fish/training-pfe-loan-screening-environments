@@ -7,8 +7,9 @@
 ```
 envs/
 ├── dev/
-│   ├── environment.yaml   chart(loan-screening-application)のバージョン
-│   └── values.yaml        chart の values(4 つのサービスのタグ、ホスト名など)
+│   ├── environment.yaml     chart(loan-screening-application)のバージョン
+│   ├── values.yaml          chart の values(4 つのサービスのタグ、ホスト名など)
+│   └── infrastructure.yaml  (任意)データサービスの XR(プラットフォームの API。Ch5)
 ├── staging/
 └── production/
 ```
@@ -25,6 +26,7 @@ Argo CD の設定(`ApplicationSet`)は、プラットフォームチームの `t
 
 - chart は `oci://<レジストリ>/<名前空間>/loan-screening-application` から、`chartVersion` のバージョンを取得します。取得元はプラットフォームの設定で決まるので、このリポジトリには書きません。
 - `values.yaml` は、chart の `values.yaml` を上書きします。イメージのタグは、chart の既定値に頼らず、4 つともここに書きます。このリポジトリを見れば、どの環境に何が出ているかが分かります。
+- `infrastructure.yaml` があれば、そこに書いた XR(`Database`、`KeyValueStore`、`MessageBroker`)も入れます。XR は `training-pfe-platform-apis` の API で、Crossplane が DB や Kafka を作ります。そのときは `values.yaml` で chart のデータサービスを無効にし(`postgresql.enabled: false` など)、XR が返す接続先を書きます(`training-pfe-workshop` の Ch5-3)。
 - Argo CD は、クラスターを直接変えても Git の内容に戻します(self-heal)。変更は必ず PR で行います。
 
 ## 使い方
