@@ -12,7 +12,7 @@ services:
   application:
     tag: sha-ba83fed
   status:
-    tag: sha-0aca396
+    tag: sha-744c460
   notification:
     tag: sha-a07d79b
   portal:
