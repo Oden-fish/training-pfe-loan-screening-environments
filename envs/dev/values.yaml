@@ -35,3 +35,5 @@ featureFlags:
   flags:
     debugEnabled:
       defaultVariant: enabled
+    applicationsOpen:
+      defaultVariant: disabled
