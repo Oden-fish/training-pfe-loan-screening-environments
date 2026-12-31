@@ -30,3 +30,8 @@ valkey:
 
 dapr:
   enabled: true
+
+featureFlags:
+  flags:
+    debugEnabled:
+      defaultVariant: enabled
