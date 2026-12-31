@@ -28,3 +28,6 @@ kafka:
 valkey:
   enabled: false
   url: redis://loan-cache:6379
+
+dapr:
+  enabled: true
