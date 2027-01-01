@@ -28,13 +28,3 @@ valkey:
   enabled: false
   url: redis://loan-cache:6379
 
-dapr:
-  enabled: true
-
-featureFlags:
-  flags:
-    debugEnabled:
-      defaultVariant: enabled
-    applicationsOpen:
-      state: DISABLED
-      defaultVariant: disabled
