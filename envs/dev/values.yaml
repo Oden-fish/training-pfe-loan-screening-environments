@@ -16,7 +16,7 @@ services:
   notification:
     tag: sha-666f774
   portal:
-    tag: sha-b6e9dee
+    tag: sha-2374ee4
 # データサービスは chart で作らず、infrastructure.yaml の XR が作ったものに接続する(値は XR の status.connection)
 postgresql:
   enabled: false
@@ -27,4 +27,3 @@ kafka:
 valkey:
   enabled: false
   url: redis://loan-cache:6379
-
