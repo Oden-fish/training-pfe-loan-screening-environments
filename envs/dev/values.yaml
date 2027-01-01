@@ -14,7 +14,7 @@ services:
   status:
     tag: sha-637e285
   notification:
-    tag: sha-666f774
+    tag: sha-538935c
   portal:
     tag: sha-14d7fbc
 # データサービスは chart で作らず、infrastructure.yaml の XR が作ったものに接続する(値は XR の status.connection)
