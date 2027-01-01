@@ -27,3 +27,6 @@ kafka:
 valkey:
   enabled: false
   url: redis://loan-cache:6379
+
+rollout:
+  enabled: true
