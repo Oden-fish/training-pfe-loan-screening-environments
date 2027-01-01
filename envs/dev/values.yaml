@@ -17,6 +17,8 @@ services:
     tag: sha-666f774
   portal:
     tag: sha-0357771
+    backendUrls:
+      status: http://loan-status-service-dummy
 # データサービスは chart で作らず、infrastructure.yaml の XR が作ったものに接続する(値は XR の status.connection)
 postgresql:
   enabled: false
