@@ -16,7 +16,7 @@ services:
   notification:
     tag: sha-666f774
   portal:
-    tag: sha-8b12341
+    tag: sha-14d7fbc
 # データサービスは chart で作らず、infrastructure.yaml の XR が作ったものに接続する(値は XR の status.connection)
 postgresql:
   enabled: false
