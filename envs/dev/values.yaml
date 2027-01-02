@@ -33,3 +33,5 @@ rollout:
   blueGreen:
     previewHostnames:
       - preview-dev.localhost
+observability:
+  enabled: true
