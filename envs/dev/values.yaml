@@ -10,7 +10,7 @@ gateway:
 # 更新: `main` の CI が PR を出し、そのままマージする(make promote)
 services:
   application:
-    tag: sha-f738b92
+    tag: sha-ace6c81
   status:
     tag: sha-637e285
   notification:
