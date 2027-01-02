@@ -1,2 +1,2 @@
-# make が入れる道具(yq、gh、Helm)
+# make が入れる道具(yq、gh、Helm、kyverno)と、Kyverno のルール
 /bin/

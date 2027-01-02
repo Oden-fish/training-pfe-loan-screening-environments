@@ -32,13 +32,24 @@ Argo CD の設定(`ApplicationSet`)は、プラットフォームチームの `t
 
 ## 使い方
 
-`training-pfe-workshop` の Dev Container など、`make`、`git`、`curl` があるところで実行します。`yq`、`gh`、`helm` は、初回に `bin/` に入ります。
+`training-pfe-workshop` の Dev Container など、`make`、`git`、`curl` があるところで実行します。`yq`、`gh`、`helm`、`kyverno` は、初回に `bin/` に入ります。
 
 ```bash
 make show                                   # 環境ごとの chart のバージョンとタグ
 make lint                                   # 必要な値がそろっているか
 make render REGISTRY=docker.io/<namespace>  # chart を展開して、values が chart に合うか
+make policy REGISTRY=docker.io/<namespace>  # 環境に入るものが、Kyverno のルールを満たすか
 ```
+
+### ルールの確認(make policy)
+
+各環境の chart を展開し、クラスターの Kyverno と同じルール(`training-pfe-platform-policies`)で調べます。違反が 1 つでもあれば失敗します。PR の CI(GitHub Actions)でも `make lint policy` を実行するので、クラスターで止まる前に、PR で気づけます。
+
+- ルールのバージョンは `Makefile` の `POLICIES_VERSION` です。クラスターに入っているバージョン(`training-pfe-platform-gitops` の `policies.revision`)に合わせます。
+- CI では、イメージの取得元に、リポジトリの変数 `IMAGE_REGISTRY` と `IMAGE_NAMESPACE` を使います。`training-pfe-workshop` の `scripts/setup-ci.sh` で登録します。
+- イメージの署名は、ここでは調べません。クラスターの Kyverno が、デプロイのときに調べます。
+- dev を更新する PR は、CI の結果を待たずにマージされます(`AUTO_MERGE`)。違反したときは、クラスターの Kyverno が止めます。
+- `infrastructure.yaml` から Crossplane が作るものは、ここでは調べません。クラスターの Kyverno が調べます。
 
 ### 環境を更新する(make promote)
 

@@ -1,0 +1,17 @@
+# PR で、環境のファイルに必要な値がそろっているかと、Kyverno のルールを満たすかを調べる。
+# 処理の中身は Makefile にある。道具の準備は、プラットフォームチームの reusable workflow に任せる。
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    # uses には式を使えないので Owner を直接書く。別の Organization に移植するときは、この行を置き換える
+    uses: Oden-fish/training-pfe-platform-pipelines/.github/workflows/ci.yaml@v1
+    with:
+      language: none
+      test-targets: lint policy
